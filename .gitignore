@@ -1,0 +1,5 @@
+kagefinder.local.cmd
+_eski/
+*.exe
+/kagefinder
+.DS_Store

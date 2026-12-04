@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>KageFinder</title>
+<link rel="icon" id="favicon" href="/favicon.png">
+<link rel="stylesheet" href="/app.css">
+<script src="/theme.js"></script>
+</head>
+<body>
+<svg class="traces" viewBox="0 0 600 420" aria-hidden="true" preserveAspectRatio="xMinYMin slice">
+  <g fill="none" stroke="currentColor" stroke-width="1.4">
+    <path d="M0 40h120l40 40h150l30-30h90"/><path d="M0 90h80l50 50h120l40 40h200"/><path d="M0 150h60l60 60v80l40 40h110"/><path d="M40 0v60l50 50h70"/><path d="M200 0v40l-40 40"/>
+  </g>
+  <g fill="#000" stroke="currentColor" stroke-width="1.4"><circle cx="430" cy="50" r="5"/><circle cx="490" cy="180" r="5"/><circle cx="330" cy="330" r="5"/><circle cx="160" cy="110" r="5"/><circle cx="160" cy="80" r="5"/></g>
+</svg>
+<div class="shell">
+  <aside class="side" id="side">
+    <div class="brand">
+      <span class="mark"><img src="/mark.webp" alt="" width="46" height="46"><i class="eye"></i></span>
+      <span class="word">KAGE<b>FINDER</b></span>
+    </div>
+    <div class="switchbox">
+      <button id="projBtn" type="button" aria-haspopup="menu" aria-expanded="false"><span id="projName"></span><span id="projRoot" class="sub"></span></button>
+      <div class="menu" id="projMenu" role="menu" hidden></div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <button class="seek" id="seek" type="button"><span id="seekText"></span><kbd>Ctrl K</kbd></button>
+      <div class="foot-row">
+        <div class="conn" id="conn" role="status"><i></i><span></span></div>
+        <button class="btn icon ghost" id="aboutBtn" type="button"></button>
+        <button class="btn icon ghost" id="themeBtn" type="button"><i class="swatch"></i></button>
+        <button class="btn ghost lang" id="langBtn" type="button"></button>
+      </div>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="bar">
+      <div class="bar-title"><h1 id="title"></h1><span id="subtitle"></span></div>
+      <div class="bar-actions" id="actions"></div>
+    </header>
+    <div class="view" id="view" tabindex="-1"></div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-labelledby="dTitle" inert>
+  <header><h2 id="dTitle"></h2><button class="btn icon ghost" id="dClose" type="button"></button></header>
+  <div class="drawer-body" id="dBody"></div>
+  <footer id="dFoot"></footer>
+</aside>
+
+<dialog id="modal" aria-labelledby="mTitle"><form method="dialog" id="mForm"></form></dialog>
+<dialog id="palette">
+  <input id="pInput" type="text" role="combobox" aria-expanded="true" aria-controls="pList" autocomplete="off" spellcheck="false">
+  <ul id="pList" role="listbox"></ul>
+  <footer id="pHelp"></footer>
+</dialog>
+<dialog id="splash" aria-label="KageFinder">
+  <div class="splash-art" aria-hidden="true">
+    <div class="glitch"><img src="/logo.webp" alt="" width="330" height="381"><i class="g1"></i><i class="g2"></i><span class="eyes"><b></b><b></b></span></div>
+    <i class="scan"></i>
+  </div>
+  <div class="splash-body" id="splashBody"></div>
+</dialog>
+<input hidden id="csvFile" type="file" accept=".csv,text/csv">
+<input hidden id="srcFile" type="file" accept=".js,.mjs,.cjs,.json,.map,.txt" multiple>
+<div class="drop" id="drop" hidden></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script src="/i18n.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

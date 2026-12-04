@@ -1,0 +1,29 @@
+name: kagefinder
+services:
+  kagefinder:
+    image: kagefinder:latest
+    build:
+      context: .
+      args:
+        KAGEFINDER_COMMIT: ${KAGEFINDER_COMMIT:-}
+    ports:
+      - "127.0.0.1::8080"
+    volumes:
+      - state:/state
+    read_only: true
+    tmpfs:
+      - /tmp:size=1g,mode=1777
+    shm_size: 512m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 4g
+    pids_limit: 2048
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+volumes:
+  state: {}

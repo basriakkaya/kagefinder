@@ -1,0 +1,6 @@
+*
+!go.mod
+!VERSION
+!cmd
+!internal
+!web
